@@ -16,6 +16,7 @@ public class StockService {
     private final StockRepository stockRepository;
 
     public List<StockProduit> stockRestantParProduit() {
+
         return stockRepository.findStockRestantParProduit();
     }
 }

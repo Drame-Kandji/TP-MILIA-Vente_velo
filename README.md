@@ -1,13 +1,12 @@
 # Vente de vélos – Projet JPA
 
 API REST Spring Boot (Spring Data JPA + MySQL) sur deux bases existantes : `production` et `vente`.
-Projet Master MILIA – Web Services.
 
 ## Prérequis
 
 - Java 25
 - MySQL 8
-- Maven : inutile de l'installer, le projet contient le wrapper `./mvnw`
+- Maven 
 
 ## 1. Restaurer les bases
 
@@ -28,7 +27,7 @@ SHOW DATABASES;   -- production et vente doivent apparaître
 L'application se connecte avec le compte `velo`, qui doit avoir accès aux deux bases :
 
 ```sql
-CREATE USER 'velo'@'localhost' IDENTIFIED BY 'votre_mot_de_passe';
+CREATE USER 'velo'@'localhost' IDENTIFIED BY 'Velo_2026';
 GRANT ALL PRIVILEGES ON production.* TO 'velo'@'localhost';
 GRANT ALL PRIVILEGES ON vente.* TO 'velo'@'localhost';
 ```
@@ -38,10 +37,9 @@ GRANT ALL PRIVILEGES ON vente.* TO 'velo'@'localhost';
 Le mot de passe n'est pas écrit dans le code : il est lu dans la variable d'environnement `DB_PASSWORD`.
 
 ```bash
-DB_PASSWORD=votre_mot_de_passe ./mvnw spring-boot:run
+DB_PASSWORD=Velo_2026 ./mvnw spring-boot:run
 ```
 
-Dans IntelliJ : *Run > Edit Configurations > Environment variables* : `DB_PASSWORD=votre_mot_de_passe`.
 
 L'application démarre sur http://localhost:8080.
 
@@ -72,7 +70,7 @@ Documentation et test dans le navigateur (Swagger) : http://localhost:8080/swagg
 Les tests lisent la base sans la modifier :
 
 ```bash
-DB_PASSWORD=votre_mot_de_passe ./mvnw test
+DB_PASSWORD=Velo_2026 ./mvnw test
 ```
 
 ## Organisation du code
