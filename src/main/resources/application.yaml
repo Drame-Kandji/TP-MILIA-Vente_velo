@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: vente-velos
+  datasource:
+    url: jdbc:mysql://localhost:3306/production
+    username: velo
+    password: ${DB_PASSWORD:}
+  jpa:
+    show-sql: true
