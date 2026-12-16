@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock restant par produit</title>
+</head>
+<body>
+<h1>Stock restant par produit (<span th:text="${stocks.size()}">0</span>)</h1>
+<p>Total : <strong th:text="${#aggregates.sum(stocks.![stockRestant])}">0</strong></p>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th><th>Nom</th><th>Stock restant</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="s : ${stocks}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.nom}"></td>
+        <td th:text="${s.stockRestant}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
