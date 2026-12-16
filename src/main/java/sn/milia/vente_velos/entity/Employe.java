@@ -10,27 +10,17 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+// prenom, nom, email et telephone sont hérités de Personne
 @Getter
 @Setter
 @Entity
 @Table(name = "employe", catalog = "vente")
-public class Employe {
+public class Employe extends Personne {
 
+    // Pas de @GeneratedValue : employe.ID n'est pas en AUTO_INCREMENT
     @Id
     @Column(name = "ID")
     private Integer id;
-
-    @Column(name = "PRENOM", nullable = false, length = 50)
-    private String prenom;
-
-    @Column(name = "NOM", nullable = false, length = 50)
-    private String nom;
-
-    @Column(name = "EMAIL", nullable = false, unique = true)
-    private String email;
-
-    @Column(name = "TELEPHONE", length = 25)
-    private String telephone;
 
     @Column(name = "ACTIF", nullable = false)
     private Boolean actif;
