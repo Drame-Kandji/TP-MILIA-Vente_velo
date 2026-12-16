@@ -1,6 +1,7 @@
 package sn.milia.vente_velos.entity;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -22,15 +23,7 @@ public class Client extends Personne {
     @Column(name = "ID")
     private Integer id;
 
-    @Column(name = "ADRESSE")
-    private String adresse;
-
-    @Column(name = "VILLE", length = 50)
-    private String ville;
-
-    @Column(name = "ETAT", length = 25)
-    private String etat;
-
-    @Column(name = "CODE_ZIP", length = 5)
-    private String codeZip;
+    // ADRESSE, VILLE, ETAT, CODE_ZIP regroupés dans Adresse
+    @Embedded
+    private Adresse adresse;
 }
