@@ -1,20 +1,24 @@
 package sn.milia.vente_velos.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import sn.milia.vente_velos.dto.ProduitDto;
 import sn.milia.vente_velos.repository.ProduitRepository;
 
-@Controller
+import java.util.List;
+
+@RestController
 @RequiredArgsConstructor
 public class ProduitController {
 
     private final ProduitRepository produitRepository;
 
     @GetMapping("/produits")
-    public String listeProduits(Model model) {
-        model.addAttribute("produits", produitRepository.findAllAvecMarqueEtCategorie());
-        return "produits";
+    public List<ProduitDto> listeProduits() {
+        return produitRepository.findAllAvecMarqueEtCategorie()
+                .stream()
+                .map(ProduitDto::from)
+                .toList();
     }
 }
