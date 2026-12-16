@@ -6,7 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import sn.milia.vente_velos.dto.ProduitDto;
-import sn.milia.vente_velos.repository.ProduitRepository;
+import sn.milia.vente_velos.service.ProduitService;
 
 import java.util.List;
 
@@ -15,14 +15,11 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ProduitController {
 
-    private final ProduitRepository produitRepository;
+    private final ProduitService produitService;
 
     @Operation(summary = "Liste des produits avec leur marque et leur catégorie")
     @GetMapping("/produits")
     public List<ProduitDto> listeProduits() {
-        return produitRepository.findAllAvecMarqueEtCategorie()
-                .stream()
-                .map(ProduitDto::from)
-                .toList();
+        return produitService.listerProduits();
     }
 }

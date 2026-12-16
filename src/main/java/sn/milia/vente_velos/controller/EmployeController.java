@@ -6,7 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import sn.milia.vente_velos.dto.EmployeDto;
-import sn.milia.vente_velos.repository.EmployeRepository;
+import sn.milia.vente_velos.service.EmployeService;
 
 import java.util.List;
 
@@ -15,14 +15,11 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EmployeController {
 
-    private final EmployeRepository employeRepository;
+    private final EmployeService employeService;
 
     @Operation(summary = "Liste des employés avec leur magasin et leur manager")
     @GetMapping("/employes")
     public List<EmployeDto> listeEmployes() {
-        return employeRepository.findAllAvecMagasinEtManager()
-                .stream()
-                .map(EmployeDto::from)
-                .toList();
+        return employeService.listerEmployes();
     }
 }
