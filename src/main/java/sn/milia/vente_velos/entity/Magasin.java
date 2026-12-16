@@ -30,7 +30,6 @@ public class Magasin {
     @Column(name = "EMAIL")
     private String email;
 
-    // ADRESSE, VILLE, ETAT, CODE_ZIP regroupés dans Adresse
     @Embedded
     private Adresse adresse;
 }

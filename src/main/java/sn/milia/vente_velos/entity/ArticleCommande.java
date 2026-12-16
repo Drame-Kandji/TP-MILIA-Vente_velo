@@ -22,13 +22,12 @@ public class ArticleCommande {
     @EmbeddedId
     private ArticleCommandeId id;
 
-    // NUMERO_COMMANDE fait partie de la clé ET référence commande
     @MapsId("numeroCommande")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "NUMERO_COMMANDE")
     private Commande commande;
 
-    // Relation entre les deux bases : vente.article_commande -> production.produit
+    // Relation : vente.article_commande -> production.produit
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "PRODUIT_ID", nullable = false)
     private Produit produit;

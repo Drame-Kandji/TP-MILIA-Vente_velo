@@ -4,7 +4,6 @@ import sn.milia.vente_velos.entity.Produit;
 
 import java.math.BigDecimal;
 
-// Ce qui est renvoyé en JSON pour un produit (jamais l'entité elle-même)
 public record ProduitDto(Integer id, String nom, String marque, String categorie,
                          Short anneeModel, BigDecimal prixDepart) {
 

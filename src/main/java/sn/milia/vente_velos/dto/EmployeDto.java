@@ -2,7 +2,6 @@ package sn.milia.vente_velos.dto;
 
 import sn.milia.vente_velos.entity.Employe;
 
-// Ce qui est renvoyé en JSON pour un employé (jamais l'entité elle-même)
 public record EmployeDto(Integer id, String prenom, String nom, String email, String telephone,
                          Boolean actif, String magasin, String manager) {
 

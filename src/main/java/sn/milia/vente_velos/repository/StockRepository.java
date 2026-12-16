@@ -10,8 +10,7 @@ import java.util.List;
 
 public interface StockRepository extends JpaRepository<Stock, StockId> {
 
-    // Somme des quantités de tous les magasins, pour chaque produit.
-    // LEFT JOIN : garde les produits sans ligne de stock ; coalesce remplace alors null par 0.
+
     @Query("""
             select new sn.milia.vente_velos.dto.StockProduit(p.id, p.nom, coalesce(sum(s.quantite), 0L))
             from Produit p

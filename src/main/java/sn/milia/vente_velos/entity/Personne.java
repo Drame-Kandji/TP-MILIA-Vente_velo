@@ -5,9 +5,6 @@ import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 import lombok.Setter;
 
-// Classe mère commune à Employe et Client.
-// @MappedSuperclass : pas de table "personne", ses champs sont recopiés
-// dans la table de chaque classe fille (employe et client).
 @Getter
 @Setter
 @MappedSuperclass

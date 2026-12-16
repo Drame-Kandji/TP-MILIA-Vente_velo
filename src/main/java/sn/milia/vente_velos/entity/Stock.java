@@ -20,7 +20,7 @@ public class Stock {
     @EmbeddedId
     private StockId id;
 
-    // Relation entre les deux bases : production.stock -> vente.magasin
+    // Relation : production.stock -> vente.magasin
     @MapsId("magasinId")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "MAGASIN_ID")

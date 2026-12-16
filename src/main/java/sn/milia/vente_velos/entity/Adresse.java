@@ -5,8 +5,6 @@ import jakarta.persistence.Embeddable;
 import lombok.Getter;
 import lombok.Setter;
 
-// Objet "valeur" sans table ni id : ses colonnes sont dans la table
-// de l'entité qui l'utilise (magasin ou client).
 @Getter
 @Setter
 @Embeddable
